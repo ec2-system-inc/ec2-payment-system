@@ -29,6 +29,14 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
+### Terraform ###
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/

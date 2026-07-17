@@ -1,0 +1,33 @@
+#!/bin/bash
+set -euxo pipefail
+
+dnf update -y
+dnf install -y docker amazon-ssm-agent
+systemctl enable --now docker
+systemctl enable --now amazon-ssm-agent
+
+mkdir -p /opt/ec2-payment/env
+
+cat >/opt/ec2-payment/env/.env <<'EOF'
+DB_URL=jdbc:mysql://mysql:3306/ec2_payment_system?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul
+DB_USERNAME=ec2_payment
+DB_PASSWORD=CHANGE_ME
+
+MYSQL_DATABASE=ec2_payment_system
+MYSQL_ROOT_PASSWORD=CHANGE_ME
+
+JPA_DDL_AUTO=update
+JPA_SHOW_SQL=false
+JWT_SECRET=CHANGE_ME_BASE64_256BIT_SECRET
+JWT_ACCESS_TOKEN_EXPIRATION_MILLIS=3600000
+PORTONE_BASE_URL=https://api.portone.io
+PORTONE_API_SECRET=CHANGE_ME
+PORTONE_STORE_ID=CHANGE_ME
+PORTONE_CHANNEL_KEY=CHANGE_ME
+PORTONE_WEBHOOK_SECRET=CHANGE_ME
+JAVA_OPTS=-Xms256m -Xmx512m
+EOF
+
+chmod 600 /opt/ec2-payment/env/.env
+
+aws ecr get-login-password --region ${aws_region} | docker login --username AWS --password-stdin ${ecr_uri}

@@ -1,0 +1,21 @@
+project_name        = "ec2-payment"
+environment         = "develop"
+aws_region          = "ap-northeast-2"
+vpc_id              = "vpc-0674739637cf87f35"
+ami_id              = "ami-03dfdea4cb3d85628"
+instance_type       = "t4g.small"
+key_name            = "ec2-key"
+ecr_repository_name = "ec2-payment-system"
+
+public_subnet_ids = [
+  "subnet-055273ee0bbc7d416",
+  "subnet-0f1d454a4b2e75a9d",
+  "subnet-0c1d857484412c342",
+  "subnet-086ff45714081c301"
+]
+
+# Optional. Example: ["203.0.113.10/32"]
+ssh_cidr_blocks = []
+
+# Optional. Set this for HTTPS ALB listener.
+certificate_arn = ""
